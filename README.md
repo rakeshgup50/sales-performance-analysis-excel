@@ -1,0 +1,112 @@
+# Sales Performance Analysis (2024-2025) | Excel Dashboard
+
+> **Headline finding:** Discounts above 10% on **Electronics** lost about **₹2.05 Cr** of profit, while every other category stayed profitable even at high discounts. A targeted discount cap, not a blanket one, is the fastest way to lift profit.
+
+![Excel Dashboard](screenshots/Excel_Dashboard.png)
+
+## 1. Business Problem
+A retail business sells across 5 regions and 14 states. Revenue looks flat, so management wants to know:
+1. How are sales, profit and margin trending?
+2. Which categories, products and regions really drive **profit** (not just revenue)?
+3. Is discounting hurting profitability?
+4. What should the business do next?
+
+## 2. Tools Used
+| Tool | Used for |
+|---|---|
+| Excel | Data cleaning, formulas (XLOOKUP, IF, TEXT, YEAR), Tables, Pivot Tables, Pivot Charts, Slicers, Dashboard |
+| GitHub | Portfolio and documentation |
+
+*Next: the same analysis rebuilt in Power BI (Power Query, DAX, interactive report).*
+
+## 3. Dataset
+`proj.csv`: 78,908 rows × 14 columns, 1 Jan 2024 to 31 Dec 2025 (currency assumed INR).
+
+| Column | Description |
+|---|---|
+| Order_ID, Order_Date | Order id and date |
+| Region, State | 5 regions, 14 states |
+| Category, Product | 5 categories, 21 products |
+| Customer_ID, Segment | 14,928 customers; Consumer / Corporate / Small Business |
+| Quantity, Unit_Price, Discount | Order details (discount takes only 0%, 5%, 10%, 15%, 20%) |
+| Payment_Mode | UPI, Card, NetBanking, COD |
+| Sales, Profit | Final sales amount and profit per order |
+
+## 4. Data Cleaning
+| Issue | Count | Action |
+|---|---|---|
+| Exact duplicate rows | 300 | Removed, leaving **78,608** clean rows |
+| Missing Region | 800 | Filled from State using a State-to-Region map and `XLOOKUP` (each state belongs to exactly one region) |
+| Missing Discount | 502 | Filled with 0% (assumption: no discount given) |
+| Sales differs from Qty × Price × (1 − Discount) | 299 | Flagged `Sales_Check = Mismatch` and kept for review (Sales is about 90% of the expected value) |
+
+Helper columns added: Year, Month, Month_No, Quarter, Margin_Pct, Loss_Flag, Discount_Band, Sales_Check.
+
+## 5. Approach
+1. Loaded the CSV, converted it to an Excel Table (`tblSales`) and cleaned it.
+2. Added helper columns with formulas.
+3. Built pivot tables for month, category, product, region/state, discount band, segment, payment mode and loss orders, with a calculated field for Margin %.
+4. Built pivot charts, KPI cards and slicers (Year, Region, Category) on one dashboard sheet.
+
+## 6. KPIs
+| KPI | Value |
+|---|---|
+| Total Sales | ₹231.98 Cr (2,319.76 M) |
+| Total Profit | ₹21.22 Cr (212.24 M) |
+| Profit Margin | **9.1%** |
+| Total Orders | 78,608 |
+| Loss-making orders | 14,239 (18.1%), total loss ₹2.69 Cr |
+
+## 7. Key Insights
+**Growth**
+- Sales were flat: ₹116.24 Cr (2024) vs ₹115.74 Cr (2025), **-0.4%**. Profit fell **-1.5%** (₹10.69 Cr to ₹10.53 Cr) and margin slipped from 9.20% to 9.10%.
+- The whole decline comes from **Q4**: Oct-Dec 2025 sales were **-4.5%** vs Oct-Dec 2024, while Jan-Sep 2025 was **+1.5%**.
+- Festive season matters: Oct-Dec months sell about **40% more** than the Jan-Sep monthly average.
+
+**Products and categories**
+- Electronics is **57% of sales but only 30% of profit** (4.7% margin). Laptop alone sells ₹75 Cr at 4.7% margin.
+- Furniture earns **45% of all profit** from 28% of sales (14.6% margin). Sofa is the #1 profit product (₹6.07 Cr).
+- Clothing has the best margin (27.8%) but just 3.7% of sales, the biggest untapped opportunity.
+- Grocery: 1% of sales and 0.3% of profit. Almost no value.
+
+**Discounts (the biggest leak)**
+| Discount | Orders | Margin |
+|---|---|---|
+| 0% | 31,510 | 16.5% |
+| 5% | 15,651 | ~10% |
+| 10% | 15,615 | ~4% |
+| 15% | 7,947 | -1.5% |
+| 20% | 7,885 | -7.4% |
+
+- 20% of orders carry a discount above 10%, and together they **lose ₹1.81 Cr**.
+- The loss is **Electronics-specific**: Electronics orders above 10% discount lose **₹2.05 Cr**, while Clothing and Furniture remain profitable at the same discount levels.
+- 68% of all loss-making orders are above 10% discount.
+
+**Geography and customers**
+- South (30%) and West (28%) lead sales. Top profit states: Kerala, Karnataka, Tamil Nadu.
+- Margin is almost identical across regions (9.1-9.3%), segments and payment modes, so profit differences come from **product mix and discounting**, not geography.
+- Consumer is 60% of sales. The top 10 customers are under 0.4% of sales, so there is no customer dependency.
+
+## 8. Recommendations
+1. **Cap Electronics discounts at 10%.** Even bringing those loss-making orders to break-even would add about ₹2 Cr, roughly **+9.7% profit**.
+2. Push high-margin Clothing and Furniture through bundles and campaigns.
+3. Review supplier cost and pricing for Laptop, Tablet and Smartphone (high volume, about 4.7% margin).
+4. Strengthen Q4 festive campaigns and inventory planning, since Q4 2025 slipped.
+5. Fix data capture at source (duplicates, missing region/discount, Sales calculation mismatches).
+
+## 9. Limitations
+- Currency assumed to be INR; 502 missing discounts assumed to be 0%.
+- 299 Sales mismatches were flagged, not corrected.
+- The profit impact in the recommendation is an estimate, not a guarantee.
+
+## 10. Repository Structure
+```
+├── data/proj.csv
+├── excel/Sales_Analysis.xlsx
+├── screenshots/Excel_Dashboard.png
+└── README.md
+```
+
+## 11. About Me
+**Rakesh Kumar**, aspiring Data Analyst from Delhi. Skills: Excel, Power BI, SQL (MySQL).
+GitHub: [rakeshgup50](https://github.com/rakeshgup50)
