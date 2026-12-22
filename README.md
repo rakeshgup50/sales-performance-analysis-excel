@@ -44,6 +44,9 @@ A retail business sells across 5 regions and 14 states. Revenue looks flat, so m
 | Sales differs from Qty × Price × (1 − Discount) | 299 | Flagged `Sales_Check = Mismatch` and kept for review (Sales is about 90% of the expected value) |
 
 ## 🧮 Formulas Used
+<details>
+<summary>Click to view formulas</summary>
+
 **Missing Region** (State-to-Region map table named `Map`)
 ```excel
 =XLOOKUP([@State], Map[State], Map[Region])
@@ -78,6 +81,8 @@ Margin = Profit/Sales
 ```excel
 0,,"M"
 ```
+
+</details>
 
 ## 🛠️ Approach
 1. Loaded the CSV, converted it to an Excel Table and cleaned it.
@@ -148,7 +153,7 @@ Margin = Profit/Sales
 
 ## 👤 About Me
 **Rakesh Kumar**, aspiring Data Analyst from Delhi. Skills: Excel, Power BI, SQL (MySQL).
-GitHub: [rakeshgup50](https://github.com/rakeshgup50) ·
+GitHub: [rakeshgup50](https://github.com/rakeshgup50)
 
 ## 📫 Contact
 - LinkedIn: [Rakesh Kumar](https://www.linkedin.com/in/rakesh-kumar-4825413ab)
