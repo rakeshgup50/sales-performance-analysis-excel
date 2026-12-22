@@ -149,3 +149,7 @@ Margin = Profit/Sales
 ## 👤 About Me
 **Rakesh Kumar**, aspiring Data Analyst from Delhi. Skills: Excel, Power BI, SQL (MySQL).
 GitHub: [rakeshgup50](https://github.com/rakeshgup50) ·
+
+## 📫 Contact
+- LinkedIn: [Rakesh Kumar](https://www.linkedin.com/in/rakesh-kumar-4825413ab)
+- Email: rakeshgup50@gmail.com
