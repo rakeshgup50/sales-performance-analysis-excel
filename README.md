@@ -130,7 +130,7 @@ Margin = Profit/Sales
 - Consumer is 60% of sales. The top 10 customers are under 0.4% of sales, so there is no customer dependency.
 
 ## ✅ Recommendations
-1. **Cap Electronics discounts at 10%.** Even bringing those loss-making orders to break-even would add about ₹2 Cr, roughly **+9.7% profit**.
+1. **Cap Electronics discounts at 10%.** Even bringing those loss-making orders to break-even would add about ₹2 Cr, roughly **+9.7% profit**. *This estimate assumes sales volume does not drop after the discount cap.*
 2. Push high-margin Clothing and Furniture through bundles and campaigns.
 3. Review supplier cost and pricing for Laptop, Tablet and Smartphone (high volume, about 4.7% margin).
 4. Strengthen Q4 festive campaigns and inventory planning, since Q4 2025 slipped.
